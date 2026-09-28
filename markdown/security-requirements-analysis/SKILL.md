@@ -4,7 +4,7 @@ description: Systematically extract and classify security requirements from a sp
 license: MIT
 metadata:
   author: Ivan Sincek
-  version: "2.1"
+  version: "2.2"
   url: https://github.com/ivan-sincek/secure-code-review-agent-skills
 ---
 
@@ -52,7 +52,7 @@ Quality assurance:
 | **Project Name** | Explicit and concise name of the project. |
 | **Created At** | Current date in the format `YYYY-MM-DD`. |
 | **Created By** | Explicit and concise name and version of the model. |
-| **Created With** | Use verbatim: `Security Requirements Analysis 2.1`. |
+| **Created With** | Use verbatim: `Security Requirements Analysis 2.2`. |
 
 ### Requirement Details
 

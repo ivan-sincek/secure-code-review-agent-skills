@@ -4,7 +4,7 @@ description: Systematically identify and classify weaknesses using the CWE-699 S
 license: MIT
 metadata:
   author: Ivan Sincek
-  version: "2.1"
+  version: "2.2"
   url: https://github.com/ivan-sincek/secure-code-review-agent-skills
 ---
 
@@ -114,7 +114,7 @@ Quality assurance:
   "project_name": "Explicit and concise name of the project.",
   "created_at": "Current date in the format `YYYY-MM-DD`.",
   "created_by": "Explicit and concise name and version of the model.",
-  "created_with": "Use verbatim: `CWE Secure Code Review 2.1`."
+  "created_with": "Use verbatim: `CWE Secure Code Review 2.2`."
 }
 ```
 
@@ -128,7 +128,7 @@ Quality assurance:
   "cvss": "Severity score of the security impact in the format `#.# CVSS:4.0/...`. Ensure the base score exactly matches the vector string.",
   "likelihood": "Likelihood rating of the weakness being exploited under realistic conditions. Use one of the following: `Very Likely`, `Likely`, `Possible`, `Unlikely`, `Very Unlikely`.",
   "summary": "Explicit, concise, and single-sentence summary in the format \"[`entry point` in] `system component` [allows `attack pattern`] due to `weakness`, resulting in `security impact`\".",
-  "security_properties": "Security properties addressed by the security requirement. Use one or more of the following in this exact order: `Confidentiality`, `Integrity`, `Availability`, `Authentication`, `Non-Repudiation`, `Authorization`, `Other`.",
+  "security_properties": ["Security properties addressed by the security requirement. Use one or more of the following in this exact order: `Confidentiality`, `Integrity`, `Availability`, `Authentication`, `Non-Repudiation`, `Authorization`, `Other`."],
   "attack_scenario": ["Numbered sequence of steps describing how to successfully exploit the weakness from the entry point to the security impact, tracing the flow of attacker-controlled input from the source to the sink. Each step is a single, explicit, and concise action or state transition in the format `#. Description`. Causally link steps, forming a linear progression without branching. Include specific references to the source code when available, and the exact attacker-controlled input used."],
   "existing_controls": ["Existing preventive, detective, and corrective security controls partially or fully mitigating the weakness. Each security control is a single, explicit, and concise action."],
   "residual_severity": "Severity rating of the security impact after considering the existing security controls. Use one of the following: `Critical`, `High`, `Medium`, `Low`, `None`.",

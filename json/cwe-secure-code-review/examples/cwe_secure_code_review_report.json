@@ -3,7 +3,7 @@
     "project_name": "Damn Vulnerable Web Application (DVWA)",
     "created_at": "2026-05-31",
     "created_by": "Claude Opus 4.6",
-    "created_with": "CWE Secure Code Review 2.1"
+    "created_with": "CWE Secure Code Review 2.2"
   },
   "weakness_details": [
     {

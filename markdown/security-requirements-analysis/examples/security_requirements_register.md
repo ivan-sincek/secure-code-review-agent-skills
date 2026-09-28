@@ -7,7 +7,7 @@
 | **Project Name** | The OAuth 2.0 Authorization Framework (RFC 6749) |
 | **Created At** | 2026-05-31 |
 | **Created By** | Claude Opus 4.6 |
-| **Created With** | Security Requirements Analysis 2.1 |
+| **Created With** | Security Requirements Analysis 2.2 |
 
 ## Requirement Details
 

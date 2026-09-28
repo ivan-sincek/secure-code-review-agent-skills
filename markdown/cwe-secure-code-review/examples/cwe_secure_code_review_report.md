@@ -7,7 +7,7 @@
 | **Project Name** | Damn Vulnerable Web Application (DVWA) |
 | **Created At** | 2026-05-31 |
 | **Created By** | Claude Opus 4.6 |
-| **Created With** | CWE Secure Code Review 2.1 |
+| **Created With** | CWE Secure Code Review 2.2 |
 
 ## Weakness Details
 
