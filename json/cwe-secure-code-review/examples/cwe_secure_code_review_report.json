@@ -3,13 +3,13 @@
     "project_name": "Damn Vulnerable Web Application (DVWA)",
     "created_at": "2026-05-31",
     "created_by": "Claude Opus 4.6",
-    "created_with": "CWE Secure Code Review 2.2"
+    "created_with": "CWE Secure Code Review 3.0"
   },
   "weakness_details": [
     {
       "id": "WK-1",
       "name": "SQL Injection in `/vulnerabilities/sqli/`",
-      "severity": "Critical",
+      "severity": "High",
       "cvss": "8.7 CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
       "likelihood": "Very Likely",
       "summary": "User-controlled `id` parameter in `/vulnerabilities/sqli/` allows SQL injection due to direct string interpolation in SQL queries without prepared statements, resulting in full database compromise including credential extraction and data manipulation.",
@@ -32,7 +32,6 @@
         "At `medium` level, `mysqli_real_escape_string()` is applied to input.",
         "At `impossible` level, PDO prepared statements with bound parameters are used."
       ],
-      "residual_severity": "Critical",
       "mitigations": [
         "Use parameterized queries (prepared statements) with bound parameters for all database interactions.",
         "Implement least-privilege database accounts that cannot access `information_schema` or perform administrative operations.",
@@ -46,24 +45,23 @@
         "CWE-89"
       ],
       "owasp": [
-        "A03:2021 - Injection"
+        "A05:2025 - Injection"
       ],
       "cve": [
         "N/A"
       ],
       "confidence": "Highest",
       "locations": [
-        "login.php:40",
         "vulnerabilities/sqli/source/low.php:11",
         "vulnerabilities/sqli_blind/source/low.php:13"
       ],
       "evidence": ["```php\n// FILE: vulnerabilities/sqli/source/low.php\n$id = $_REQUEST[ 'id' ]; // SOURCE: Unsanitized attacker-controlled input.\n// ...\n$query = \"SELECT first_name, last_name FROM users WHERE user_id = '$id';\"; // PROPAGATOR: Input interpolated into a SQL query.\n$result = mysqli_query( $GLOBALS[\"___mysqli_ston\"], $query ); // SINK: Tainted SQL query executed.\n```"],
-      "unit_test": "```php\nuse GuzzleHttp\\Client;\nuse PHPUnit\\Framework\\Attributes\\Test;\nuse PHPUnit\\Framework\\TestCase;\n\nfinal class PoCs extends TestCase\n{\n    // NOTE: Harmless PoC returning a hardcoded string.\n    #[Test]\n    public function sqlInjection(): void\n    {\n        $http = new Client(['base_uri' => 'http://localhost', 'cookies' => true, 'http_errors' => false]);\n        $token = fn(string $path) => preg_match(\"/name='user_token' value='(.+?)'/\", (string) $http->get($path)->getBody(), $matches) ? $matches[1] : '';\n        $http->post('login.php', ['form_params' => [\n            'user_token' => $token('login.php'),\n            'username' => 'admin',\n            'password' => 'password'\n        ]]);\n        $http->post('security.php', ['form_params' => [\n            'user_token' => $token('security.php'),\n            'security' => 'low'\n        ]]);\n        $response = $http->post('vulnerabilities/sqli/', ['form_params' => [\n            'id' => \"1' UNION SELECT 'SQL Injection PoC', NULL-- -\" // SOURCE: Parameter containing a SQL injection payload.\n        ]]);\n        $this->assertMatchesRegularExpression('/SQL Injection PoC/', (string) $response->getBody()); // SINK: Tainted SQL query output returned in response body.\n    }\n}\n```"
+      "unit_test": "```php\nuse GuzzleHttp\\Client;\nuse PHPUnit\\Framework\\Attributes\\Test;\nuse PHPUnit\\Framework\\TestCase;\n\nfinal class PoCs extends TestCase\n{\n    #[Test]\n    public function sqlInjection(): void\n    {\n        $http = new Client(['base_uri' => 'http://localhost', 'cookies' => true, 'http_errors' => false]);\n        $token = fn(string $path) => preg_match(\"/name='user_token' value='(.+?)'/\", (string) $http->get($path)->getBody(), $matches) ? $matches[1] : '';\n        $http->post('login.php', ['form_params' => [\n            'user_token' => $token('login.php'),\n            'username' => 'admin',\n            'password' => 'password'\n        ]]);\n        $http->post('security.php', ['form_params' => [\n            'user_token' => $token('security.php'),\n            'security' => 'low'\n        ]]);\n        $response = $http->post('vulnerabilities/sqli/', ['form_params' => [\n            'id' => \"1' UNION SELECT 'SQL Injection PoC', NULL-- -\"\n        ]]);\n        $this->assertMatchesRegularExpression('/SQL Injection PoC/', (string) $response->getBody());\n    }\n}\n```"
     },
     {
       "id": "WK-2",
       "name": "OS Command Injection in `/vulnerabilities/exec/`",
-      "severity": "Critical",
+      "severity": "High",
       "cvss": "8.7 CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
       "likelihood": "Very Likely",
       "summary": "User-controlled `ip` parameter in `/vulnerabilities/exec/` allows OS command injection due to direct string concatenation into `shell_exec()` without input validation, resulting in arbitrary command execution on the underlying server.",
@@ -86,7 +84,6 @@
         "At `medium` level, `&&` and `;` characters are removed from input.",
         "At `impossible` level, strict IP address validation using numeric checks is enforced."
       ],
-      "residual_severity": "Critical",
       "mitigations": [
         "Replace `shell_exec()` with language-native libraries for network operations (e.g., PHP `socket` functions).",
         "Apply `escapeshellarg()` or `escapeshellcmd()` to all user-supplied values passed to system commands.",
@@ -101,7 +98,7 @@
         "CWE-78"
       ],
       "owasp": [
-        "A03:2021 - Injection"
+        "A05:2025 - Injection"
       ],
       "cve": [
         "N/A"
@@ -112,25 +109,23 @@
         "vulnerabilities/exec/source/low.php:14"
       ],
       "evidence": ["```php\n// FILE: vulnerabilities/exec/source/low.php\n$target = $_REQUEST[ 'ip' ]; // SOURCE: Unsanitized attacker-controlled input.\n// ...\nif( stristr( php_uname( 's' ), 'Windows NT' ) ) {\n    $cmd = shell_exec( 'ping ' . $target ); // SINK: Input concatenated into an OS command; tainted OS command executed.\n}\nelse {\n    $cmd = shell_exec( 'ping -c 4 ' . $target ); // SINK: Input concatenated into an OS command; tainted OS command executed.\n}\n```"],
-      "unit_test": "```php\nuse GuzzleHttp\\Client;\nuse PHPUnit\\Framework\\Attributes\\Test;\nuse PHPUnit\\Framework\\TestCase;\n\nfinal class PoCs extends TestCase\n{\n    // NOTE: Harmless PoC echoing a hardcoded string.\n    #[Test]\n    public function osCommandInjection(): void\n    {\n        $http = new Client(['base_uri' => 'http://localhost', 'cookies' => true, 'http_errors' => false]);\n        $token = fn(string $path) => preg_match(\"/name='user_token' value='(.+?)'/\", (string) $http->get($path)->getBody(), $matches) ? $matches[1] : '';\n        $http->post('login.php', ['form_params' => [\n            'user_token' => $token('login.php'),\n            'username' => 'admin',\n            'password' => 'password'\n        ]]);\n        $http->post('security.php', ['form_params' => [\n            'user_token' => $token('security.php'),\n            'security' => 'low'\n        ]]);\n        $response = $http->post('vulnerabilities/exec/', ['form_params' => [\n            'ip' => \"127.0.0.1; echo 'OS Command Injection PoC'\" // SOURCE: Parameter containing an OS command injection payload.\n        ]]);\n        $this->assertMatchesRegularExpression('/OS Command Injection PoC/', (string) $response->getBody()); // SINK: Tainted OS command output returned in response body.\n    }\n}\n```"
+      "unit_test": "```php\nuse GuzzleHttp\\Client;\nuse PHPUnit\\Framework\\Attributes\\Test;\nuse PHPUnit\\Framework\\TestCase;\n\nfinal class PoCs extends TestCase\n{\n    #[Test]\n    public function osCommandInjection(): void\n    {\n        $http = new Client(['base_uri' => 'http://localhost', 'cookies' => true, 'http_errors' => false]);\n        $token = fn(string $path) => preg_match(\"/name='user_token' value='(.+?)'/\", (string) $http->get($path)->getBody(), $matches) ? $matches[1] : '';\n        $http->post('login.php', ['form_params' => [\n            'user_token' => $token('login.php'),\n            'username' => 'admin',\n            'password' => 'password'\n        ]]);\n        $http->post('security.php', ['form_params' => [\n            'user_token' => $token('security.php'),\n            'security' => 'low'\n        ]]);\n        $response = $http->post('vulnerabilities/exec/', ['form_params' => [\n            'ip' => \"127.0.0.1; echo 'OS Command Injection PoC'\"\n        ]]);\n        $this->assertMatchesRegularExpression('/OS Command Injection PoC/', (string) $response->getBody());\n    }\n}\n```"
     }
   ],
   "weakness_summary": [
     {
       "id": "WK-1",
-      "severity": "Critical",
+      "severity": "High",
       "cvss": "8.7",
       "likelihood": "Very Likely",
-      "residual_severity": "Critical",
       "confidence": "Highest",
       "name": "SQL Injection in `/vulnerabilities/sqli/`"
     },
     {
       "id": "WK-2",
-      "severity": "Critical",
+      "severity": "High",
       "cvss": "8.7",
       "likelihood": "Very Likely",
-      "residual_severity": "Critical",
       "confidence": "Highest",
       "name": "OS Command Injection in `/vulnerabilities/exec/`"
     }

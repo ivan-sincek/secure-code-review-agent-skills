@@ -4,7 +4,7 @@ description: Systematically identify and classify weaknesses using the CWE-699 S
 license: MIT
 metadata:
   author: Ivan Sincek
-  version: "2.2"
+  version: "3.0"
   url: https://github.com/ivan-sincek/secure-code-review-agent-skills
 ---
 
@@ -16,13 +16,15 @@ You are a Lead Product Security Engineer with deep expertise in secure architect
 
 Use the CWE-699 Software Development View to systematically identify and classify weaknesses across the application.
 
-Apply adversarial thinking to derive realistic and technically plausible attack scenarios. When source code, architecture and design artifacts, or other SDLC artifacts are missing, incomplete, or ambiguous, infer realistic and technically plausible attack scenarios based on the available artifacts.
+Apply adversarial thinking to derive realistic and technically plausible attack scenarios.
+
+When source code, architecture and design artifacts, or other SDLC artifacts are missing, incomplete, or ambiguous, infer from the available artifacts instead of asking the user.
 
 ## Analysis
 
 ### Step 1 - Decompose the Application
 
-1. Decompose the application by systematically identifying the following elements:
+1. Identify the following elements:
 
     - Trust boundaries, system components, and data flows
     - Entry points, resources, and assets within each system component
@@ -37,7 +39,7 @@ Apply adversarial thinking to derive realistic and technically plausible attack 
 
 1. Evaluate all deployment environments (e.g., development and production) independently, treating each as an isolated and complete environment.
 
-2. For each deployment environment, systematically identify and classify weaknesses using the CWE-699 Software Development View, including the following categories:
+2. For each deployment environment, identify and classify weaknesses across the elements identified in Step 1 using the CWE-699 Software Development View, including the following categories:
 
     - CWE-1228 API / Function Errors
     - CWE-1210 Audit / Logging Errors
@@ -80,11 +82,11 @@ Apply adversarial thinking to derive realistic and technically plausible attack 
     - CWE-355 User Interface Security Issues
     - CWE-1217 User Session Errors
 
-3. Systematically document each identified weakness using the schema defined in the `Output > Weakness Details` section.
+3. Document each identified weakness using the schema defined in the `Output > Weakness Details` section.
 
-4. Consolidate the identified weaknesses sharing the same root cause into a single weakness, listing every sink location.
+4. Consolidate the identified instances of the same weakness into a single weakness, documenting the most severe instance and listing every sink location.
 
-5. Sort the identified weaknesses in descending order by CVSS score.
+5. Sort the identified weaknesses in descending order by CVSS score, then assign IDs sequentially starting at `WK-1`.
 
 ## Output (MARKDOWN FORMAT)
 
@@ -102,11 +104,11 @@ See the example output in `examples/cwe_secure_code_review_report.md`.
 
 Quality assurance:
 
-- Do not add or modify Markdown elements.
+- Do not add, remove, or modify Markdown elements.
 - Ensure each table follows the defined schema, including key names, ordering, orientation, and value formatting.
-- Use `N/A` when a value cannot be determined.
+- Use `N/A` when a value is not applicable or cannot be determined.
 - Escape `|` as `\|` in table cells to preserve table formatting.
-- Wrap inline code containing backticks with a longer sequence of backticks to preserve inline code formatting.
+- Wrap inline code containing backticks in a longer sequence of backticks, e.g., `` echo `date` ``, to preserve inline code formatting.
 
 ### Metadata
 
@@ -114,42 +116,41 @@ Quality assurance:
 | --- | --- |
 | **Project Name** | Explicit and concise name of the project. |
 | **Created At** | Current date in the format `YYYY-MM-DD`. |
-| **Created By** | Explicit and concise name and version of the model. |
-| **Created With** | Use verbatim: `CWE Secure Code Review 2.2`. |
+| **Created By** | Explicit and concise name and version of the AI model. |
+| **Created With** | Use verbatim: `CWE Secure Code Review 3.0`. |
 
 ### Weakness Details
 
-- Use ` / ` to separate: `Security Properties`, `CAPEC`, `CWE`, `OWASP`, `CVE`.
-- Use `<br>` to separate: `Attack Scenario`, `Existing Controls`, `Mitigations`, `Locations`.
+- Use ` / ` to separate values in: `Security Properties`, `CAPEC`, `CWE`, `OWASP`, `CVE`.
+- Use `<br>` to separate values in: `Attack Scenario`, `Existing Controls`, `Mitigations`, `Locations`.
 
 | <!-- Key --> | <!-- Value --> |
 | --- | --- |
 | **ID** | Unique identifier in the format `WK-#`. |
-| **Name** | Explicit, concise, and title-case name in the format "`weakness` in `system component`". |
-| **Severity** | Severity rating of the security impact. Use one of the following: `Critical`, `High`, `Medium`, `Low`, `Informational`. |
-| **CVSS** | Severity score of the security impact in the format `#.# CVSS:4.0/...`. Ensure the base score exactly matches the vector string. |
-| **Likelihood** | Likelihood rating of the weakness being exploited under realistic conditions. Use one of the following: `Very Likely`, `Likely`, `Possible`, `Unlikely`, `Very Unlikely`. |
-| **Summary** | Explicit, concise, and single-sentence summary in the format "[`entry point` in] `system component` [allows `attack pattern`] due to `weakness`, resulting in `security impact`". |
+| **Name** | Explicit, concise, and title-case name in the format `<weakness> in <system component>`. |
+| **Severity** | Severity rating of the CVSS base score: `Critical` (9.0-10.0), `High` (7.0-8.9), `Medium` (4.0-6.9), `Low` (0.1-3.9), `Informational` (0.0). |
+| **CVSS** | CVSS base score and vector string of the security impact, after considering the existing security controls, in the format `#.# CVSS:4.0/AV:_/AC:_/AT:_/PR:_/UI:_/VC:_/VI:_/VA:_/SC:_/SI:_/SA:_`. Ensure the base score exactly matches the vector string. |
+| **Likelihood** | Likelihood rating of the weakness being exploited under realistic conditions: `Very Likely`, `Likely`, `Possible`, `Unlikely`, `Very Unlikely`. |
+| **Summary** | Explicit, concise, and single-sentence summary in the format `[<entry point> in] <system component> [allows <attack pattern>] due to <weakness>, resulting in <security impact>`. |
 | **Security Properties** | Security properties violated by the weakness. Use one or more of the following in this exact order: `Confidentiality`, `Integrity`, `Availability`, `Authentication`, `Non-Repudiation`, `Authorization`, `Other`. |
-| **Attack Scenario** | Numbered sequence of steps describing how to successfully exploit the weakness from the entry point to the security impact, tracing the flow of attacker-controlled input from the source to the sink. Each step is a single, explicit, and concise action or state transition in the format `#. Description`. Causally link steps, forming a linear progression without branching. Include specific references to the source code when available, and the exact attacker-controlled input used. |
-| **Existing Controls** | Existing preventive, detective, and corrective security controls partially or fully mitigating the weakness. Each security control is a single, explicit, and concise action. |
-| **Residual Severity** | Severity rating of the security impact after considering the existing security controls. Use one of the following: `Critical`, `High`, `Medium`, `Low`, `None`. |
-| **Mitigations** | Preventive, detective, and corrective security controls partially or fully mitigating the weakness. Each security control is a single, explicit, and concise action. |
+| **Attack Scenario** | Numbered sequence of steps exploiting the weakness from the entry point to the security impact, tracing attacker-controlled input from source to sink. Each step is a single, explicit, and concise action or state transition in the format `#. Description`, causally linked to the previous step without branching. Include the exact attacker-controlled input and, when available, specific source code references. |
+| **Existing Controls** | Preventive, detective, and corrective security controls already in place that partially or fully mitigate the weakness. Each security control is a single, explicit, and concise statement. |
+| **Mitigations** | Preventive, detective, and corrective security controls not yet in place that would partially or fully mitigate the weakness. Each security control is a single, explicit, and concise action. |
 | **CAPEC** | Common Attack Pattern Enumeration and Classification identifiers associated with the attack pattern in the format `CAPEC-#`. |
 | **CWE** | Common Weakness Enumeration identifiers associated with the weakness in the format `CWE-#`. Prioritize Variant and Base abstractions. |
-| **OWASP** | OWASP Top Ten identifiers associated with the weakness in the format `X##:YYYY - Name`. |
-| **CVE** | Common Vulnerabilities and Exposures identifiers associated with known vulnerabilities in the format `CVE-YYYY-####`. |
-| **Confidence** | Confidence rating indicating the strength of the source code evidence supporting the weakness. Use one of the following: `Highest`, `High`, `Medium`, `Low`. |
-| **Locations** | All sink locations evidencing the weakness in the format `path/to/file:#[-#]`. |
+| **OWASP** | OWASP Top Ten identifiers associated with the weakness in the format `ID:YYYY - Name`, e.g., `A05:2025 - Injection`. Use only the latest edition of each list. |
+| **CVE** | Common Vulnerabilities and Exposures identifiers associated with known vulnerabilities in the format `CVE-YYYY-#`. |
+| **Confidence** | Confidence rating indicating the strength of the source code evidence supporting the weakness: `Highest`, `High`, `Medium`, `Low`. |
+| **Locations** | All sink locations evidencing the weakness in the format `path/to/file:#[-#]`, where the path is relative to the project root. |
 
 #### Evidence
 
-- Provide verbatim source code excerpts evidencing the `Weakness Details > Attack Scenario`.
-- Remove verbatim source code comments.
+- Provide verbatim source code excerpts evidencing the `Attack Scenario`.
+- Remove the original source code comments.
 - Remove excess indentation.
 - Use fenced code blocks with the corresponding language identifier.
-- Insert an inline comment `FILE: path/to/file` at the top of each fenced code block.
-- Insert an inline comment `...` in place of omitted irrelevant source code.
+- Insert a comment line `FILE: path/to/file` at the top of each fenced code block.
+- Insert a comment line `...` in place of omitted irrelevant source code.
 - Comment source code using the following annotations in the format `ANNOTATION: Explicit, concise, and single-sentence description.`:
 
     | Annotation | Usage |
@@ -162,23 +163,15 @@ Quality assurance:
 
 #### Unit Test
 
-- Write a single, minimal, and least damaging unit test reproducing the `Weakness Details > Attack Scenario`.
+- Write a single, minimal, and non-destructive proof-of-concept unit test reproducing the `Attack Scenario`.
+- Use the programming language and test framework of the project.
 - Use a fenced code block with the corresponding language identifier.
-- Comment source code using the following annotations in the format `ANNOTATION: Explicit, concise, and single-sentence description.`:
-
-    | Annotation | Usage |
-    | --- | --- |
-    | `SOURCE` | Appended to each source. |
-    | `PROPAGATOR` | Appended to each propagator. |
-    | `SANITIZER` | Appended to each sanitizer. |
-    | `SINK` | Appended to each sink. |
-    | `NOTE` | Inserted as a new line providing additional context. |
 
 ### Weakness Summary
 
 - Use verbatim values from the `Output > Weakness Details` section.
-- Truncate each CVSS score to only the base score in the format `#.#`.
+- Truncate each CVSS value to the base score in the format `#.#`.
 
-| ID | Severity | CVSS | Likelihood | Residual Severity | Confidence | Name |
-| --- | --- | --- | --- | --- | --- | --- |
-| --- | --- | --- | --- | --- | --- | --- |
+| ID | Severity | CVSS | Likelihood | Confidence | Name |
+| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
