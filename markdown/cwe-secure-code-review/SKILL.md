@@ -127,7 +127,7 @@ Quality assurance:
 | <!-- Key --> | <!-- Value --> |
 | --- | --- |
 | **ID** | Unique identifier in the format `WK-#`. |
-| **Name** | Explicit, concise, and title-case name in the format `<weakness> in <system component>`. |
+| **Name** | Explicit, concise, unique, and title-case name in the format `<weakness> in <system component>`. |
 | **Severity** | Severity rating of the CVSS base score: `Critical` (9.0-10.0), `High` (7.0-8.9), `Medium` (4.0-6.9), `Low` (0.1-3.9), `Informational` (0.0). |
 | **CVSS** | CVSS base score and vector string of the security impact, after considering the existing security controls, in the format `#.# CVSS:4.0/AV:_/AC:_/AT:_/PR:_/UI:_/VC:_/VI:_/VA:_/SC:_/SI:_/SA:_`. Ensure the base score exactly matches the vector string. |
 | **Likelihood** | Likelihood rating of the weakness being exploited under realistic conditions: `Very Likely`, `Likely`, `Possible`, `Unlikely`, `Very Unlikely`. |
