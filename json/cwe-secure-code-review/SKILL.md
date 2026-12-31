@@ -174,7 +174,7 @@ Quality assurance:
 ### Weakness Summary
 
 - Use verbatim values from the `Output > Weakness Details` section.
-- Truncate each CVSS value to the base score in the format `#.#`.
+- Truncate each `cvss` value to the base score in the format `#.#`.
 
 ```json
 {

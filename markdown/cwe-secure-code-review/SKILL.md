@@ -171,7 +171,7 @@ Quality assurance:
 ### Weakness Summary
 
 - Use verbatim values from the `Output > Weakness Details` section.
-- Truncate each CVSS value to the base score in the format `#.#`.
+- Truncate each `CVSS` value to the base score in the format `#.#`.
 
 | ID | Severity | CVSS | Likelihood | Confidence | Name |
 | --- | --- | --- | --- | --- | --- |
