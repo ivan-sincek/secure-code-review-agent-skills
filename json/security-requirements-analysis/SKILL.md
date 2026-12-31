@@ -83,7 +83,7 @@ Quality assurance:
   "owasp": ["OWASP Top Ten identifiers associated with the weakness in the format `ID:YYYY - Name`, e.g., `A05:2025 - Injection`. Use only the latest edition of each list."],
   "confidence": "Confidence rating indicating the strength of the text evidence supporting the security requirement: `Highest`, `High`, `Medium`, `Low`.",
   "gaps": ["Gaps in the specification that affect the interpretation or satisfaction of the security requirement. Each gap is a single, explicit, and concise observation."],
-  "references": ["All URLs evidencing the security requirement, including versioned paths and section anchors where available."],
+  "references": ["All URLs or file paths evidencing the security requirement, including versioned paths and section anchors where available."],
   "evidence": [""]
 }
 ```
@@ -93,7 +93,7 @@ Quality assurance:
 - Provide verbatim text excerpts evidencing the security requirement.
 - Remove excess indentation.
 - Use fenced code blocks with the `text` language identifier.
-- Insert a line `URL: https://...` at the top of each fenced code block.
+- Insert a line `URL: https://domain.tld/path/to/page` or `FILE: path/to/file` at the top of each fenced code block.
 - Insert `[...]` in place of omitted irrelevant text.
 
 ### Requirement Summary

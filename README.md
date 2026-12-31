@@ -45,10 +45,14 @@ My other skills:
 * Copy the contents of the [markdown](https://github.com/ivan-sincek/secure-code-review-agent-skills/tree/main/markdown) directory into your project's `.claude/skills/` directory.
 * Alternatively, manually upload each `SKILL.md` file to your Claude app under `Customize -> Skills`.
 
-Basic prompt:
+Basic prompts:
 
 ```text
 Perform CWE secure code review and save the output to "cwe_secure_code_review_report.md".
+```
+
+```text
+Perform security requirements analysis on "https://www.rfc-editor.org/rfc/rfc6749" and save the output to "security_requirements_register.md".
 ```
 
 Advanced prompt:
