@@ -3,7 +3,7 @@
     "project_name": "The OAuth 2.0 Authorization Framework (RFC 6749)",
     "created_at": "2026-05-31",
     "created_by": "Claude Opus 4.6",
-    "created_with": "Security Requirements Analysis 2.2"
+    "created_with": "Security Requirements Analysis 3.0"
   },
   "requirement_details": [
     {

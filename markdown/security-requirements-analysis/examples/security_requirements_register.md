@@ -7,7 +7,7 @@
 | **Project Name** | The OAuth 2.0 Authorization Framework (RFC 6749) |
 | **Created At** | 2026-05-31 |
 | **Created By** | Claude Opus 4.6 |
-| **Created With** | Security Requirements Analysis 2.2 |
+| **Created With** | Security Requirements Analysis 3.0 |
 
 ## Requirement Details
 
@@ -29,7 +29,7 @@
 | **Verification Criteria** | The authorization server must not issue an authorization grant except for the resource owner whose identity it verified for that authorization request. |
 | **CAPEC** | CAPEC-115 / CAPEC-151 |
 | **CWE** | CWE-306 |
-| **OWASP** | A01:2021 - Broken Access Control / A07:2021 - Identification and Authentication Failures |
+| **OWASP** | A01:2025 - Broken Access Control / A07:2025 - Authentication Failures |
 | **Confidence** | Highest |
 | **Gaps** | The mechanism, strength, and freshness of resource owner authentication are explicitly out of scope. |
 | **References** | https://www.rfc-editor.org/rfc/rfc6749#section-3.1 |
@@ -64,7 +64,7 @@ scope of this specification.
 | **Verification Criteria** | A token request presenting a `redirect_uri` parameter different from the one included in the initial authorization request must be rejected with `invalid_grant`.<br>A token request omitting a `redirect_uri` parameter when it was present in the initial authorization request must be rejected with `invalid_grant`. |
 | **CAPEC** | CAPEC-21 |
 | **CWE** | CWE-346 |
-| **OWASP** | A01:2021 - Broken Access Control |
+| **OWASP** | A01:2025 - Broken Access Control |
 | **Confidence** | Highest |
 | **Gaps** | The specification provides no proof-of-possession binding between the authorization request and the token request (added later by PKCE, RFC 7636), so an attacker who intercepts an authorization code delivered to the legitimate redirection URI can redeem it against a public client. |
 | **References** | https://www.rfc-editor.org/rfc/rfc6749#section-4.1.3<br>https://www.rfc-editor.org/rfc/rfc6749#section-10.6 |
