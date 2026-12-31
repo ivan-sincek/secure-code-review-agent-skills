@@ -105,9 +105,10 @@ See the example output in `examples/cwe_secure_code_review_report.md`.
 Quality assurance:
 
 - Do not add, remove, or modify Markdown elements.
-- Ensure each table follows the defined schema, including key names, ordering, orientation, and value formatting.
+- Ensure each Markdown table follows the defined schema, including key names, ordering, orientation, and value formatting.
 - Use `N/A` when a value is not applicable or cannot be determined.
-- Escape `|` as `\|` in table cells to preserve table formatting.
+- Use file paths relative to the project root.
+- Escape `|` as `\|` in table cells to preserve Markdown formatting.
 - Wrap inline code containing backticks in a longer sequence of backticks, e.g., `` echo `date` ``, to preserve inline code formatting.
 
 ### Metadata
@@ -141,7 +142,7 @@ Quality assurance:
 | **OWASP** | OWASP Top Ten identifiers associated with the weakness in the format `ID:YYYY - Name`, e.g., `A05:2025 - Injection`. Use only the latest edition of each list. |
 | **CVE** | Common Vulnerabilities and Exposures identifiers associated with known vulnerabilities in the format `CVE-YYYY-#`. |
 | **Confidence** | Confidence rating indicating the strength of the source code evidence supporting the weakness: `Highest`, `High`, `Medium`, `Low`. |
-| **Locations** | All sink locations evidencing the weakness in the format `path/to/file:#[-#]`, where the path is relative to the project root. |
+| **Locations** | All sink locations evidencing the weakness in the format `path/to/file:#[-#]`. |
 
 #### Evidence
 

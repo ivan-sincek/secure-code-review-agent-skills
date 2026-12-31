@@ -107,6 +107,7 @@ Quality assurance:
 - Do not add, remove, or modify JSON keys.
 - Ensure each JSON object follows the defined schema, including key names, ordering, and value formatting.
 - Use `"N/A"` (`["N/A"]` in arrays) when a value is not applicable or cannot be determined.
+- Use file paths relative to the project root.
 - Escape `"` as `\"` and `\` as `\\` in strings to preserve valid JSON formatting.
 - Wrap inline code containing backticks in a longer sequence of backticks, e.g., `` echo `date` ``, to preserve inline code formatting.
 
@@ -140,7 +141,7 @@ Quality assurance:
   "owasp": ["OWASP Top Ten identifiers associated with the weakness in the format `ID:YYYY - Name`, e.g., `A05:2025 - Injection`. Use only the latest edition of each list."],
   "cve": ["Common Vulnerabilities and Exposures identifiers associated with known vulnerabilities in the format `CVE-YYYY-#`."],
   "confidence": "Confidence rating indicating the strength of the source code evidence supporting the weakness: `Highest`, `High`, `Medium`, `Low`.",
-  "locations": ["All sink locations evidencing the weakness in the format `path/to/file:#[-#]`, where the path is relative to the project root."],
+  "locations": ["All sink locations evidencing the weakness in the format `path/to/file:#[-#]`."],
   "evidence": [""],
   "unit_test": ""
 }
